@@ -76,7 +76,7 @@ module.exports = (env, argv) => {
             '/viestinvalityspalvelu/login',
             '/viestinvalityspalvelu/login/',
           ],
-          target: 'http://localhost:8081',
+          target: 'http://localhost:8082',
           changeOrigin: true,
           secure: false,
         },
