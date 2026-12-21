@@ -1,5 +1,6 @@
 {
   "name": "viestinvalitys-ui",
+  "packageManager": "pnpm@12.29.0",
   "version": "1.0.0",
   "private": true,
   "scripts": {
@@ -17,6 +18,7 @@
     "@emotion/styled": "^11.13.0",
     "@mui/icons-material": "^6.1.4",
     "@mui/material": "^6.1.4",
+    "@mui/system": "6.5.0",
     "@mui/x-data-grid": "^7.20.0",
     "@mui/x-date-pickers": "^7.20.0",
     "@mui/x-tree-view": "^7.20.0",
@@ -34,6 +36,7 @@
     "use-debounce": "^10.0.4"
   },
   "devDependencies": {
+    "@eslint/js": "9.39.5",
     "@types/dompurify": "3.2.0",
     "@types/react": "18.3.31",
     "@types/react-dom": "18.3.7",

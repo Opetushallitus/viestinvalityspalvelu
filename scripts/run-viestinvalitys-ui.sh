@@ -6,9 +6,9 @@ function main {
   cd "$repo"
   init_nodejs
   cd "$repo/viestinvalitys-ui/"
-  npm_ci_if_needed
+  pnpm_ci_if_needed
 
-  NODE_ENV=development npx webpack serve --mode development
+  NODE_ENV=development pnpm exec webpack serve --mode development
 }
 
 main "$@"
