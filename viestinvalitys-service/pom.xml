@@ -171,7 +171,7 @@
         <dependency>
             <groupId>org.simplejavamail</groupId>
             <artifactId>simple-java-mail</artifactId>
-            <version>9.3.11</version>
+            <version>9.3.12</version>
         </dependency>
         <dependency>
             <groupId>net.logstash.logback</groupId>
@@ -203,7 +203,7 @@
         <dependency>
             <groupId>org.wiremock</groupId>
             <artifactId>wiremock-standalone</artifactId>
-            <version>3.13.2</version>
+            <version>3.13.3</version>
             <scope>test</scope>
         </dependency>
     </dependencies>
