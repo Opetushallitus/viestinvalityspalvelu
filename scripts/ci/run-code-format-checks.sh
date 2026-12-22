@@ -13,12 +13,12 @@ function run_prettier_check {
   for dir in "$repo/infra" "$repo/playwright" "$repo/viestinvalitys-ui" "$repo/playwright-viestinvalitys-ui"; do
     cd "$dir"
     init_nodejs
-    npm_ci_if_needed
-    local -a ignore_args=("--ignore-path=$repo/.gitignore")
+    pnpm_ci_if_needed
+    local -a ignore_args=("--ignore-path=$repo/.gitignore" "--ignore-path=$repo/.prettierignore")
     if [ -f ".gitignore" ]; then
       ignore_args+=("--ignore-path=.gitignore")
     fi
-    if ! npx prettier . --check "${ignore_args[@]}"; then
+    if ! pnpm exec prettier . --check "${ignore_args[@]}"; then
       failed_dirs+=("$dir")
     fi
   done
