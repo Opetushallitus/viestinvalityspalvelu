@@ -1,12 +1,13 @@
 #!/bin/bash
 
 echo -----------------------------------------------------------------------------------
-echo Asennetaan riippuvuudet
+echo Asennetaan riippuvuudet pnpm:llä
 echo -----------------------------------------------------------------------------------
 sudo dnf -y install nodejs
+corepack enable pnpm
 sudo dnf -y install https://dl.k6.io/rpm/repo.rpm
 sudo dnf -y install k6
-npm install
+pnpm ci
 
 echo -----------------------------------------------------------------------------------
 echo Generoidaan testidata
