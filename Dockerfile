@@ -1,4 +1,4 @@
-FROM amazoncorretto:21-al2023@sha256:fe9b50d12d33a499fb382d47370017a8dee73a2ab80ea6d5aa9a30ee72c82caa AS build
+FROM amazoncorretto:21-al2023@sha256:8f4c6f07eb3e83f9969f04b686411b31b645c07c4bc15fa420b3e10996cad45b AS build
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
@@ -16,18 +16,20 @@ RUN source "$NVM_DIR/nvm.sh" --no-use \
   && nvm install
 
 
+COPY viestinvalitys-ui/pnpm-workspace.yaml ./viestinvalitys-ui/pnpm-workspace.yaml
 COPY . .
 
 WORKDIR /app/viestinvalitys-ui
 RUN source "$NVM_DIR/nvm.sh" --no-use \
     && nvm use \
-    && npm ci \
+    && corepack enable pnpm \
+    && pnpm ci \
     && npm run build
 
 WORKDIR /app
 RUN ./mvnw --batch-mode -f viestinvalitys-service/pom.xml clean package -s ./codebuild-mvn-settings.xml -DskipTests
 
-FROM amazoncorretto:21-al2023@sha256:fe9b50d12d33a499fb382d47370017a8dee73a2ab80ea6d5aa9a30ee72c82caa
+FROM amazoncorretto:21-al2023@sha256:8f4c6f07eb3e83f9969f04b686411b31b645c07c4bc15fa420b3e10996cad45b
 WORKDIR /app
 
 COPY --from=build /app/viestinvalitys-service/target/viestinvalitys-service-1.0.0.jar application.jar

@@ -29,7 +29,7 @@ function main {
 function build_ui {
   info "Building viestinvalitys-ui into the backend static resources"
   cd "${repo}/viestinvalitys-ui"
-  npm_ci_if_needed
+  pnpm_ci_if_needed
   npm run build
 }
 
@@ -63,10 +63,10 @@ function is_backend_ready {
 function run_playwright_tests {
   info "Running Playwright tests..."
   cd "${repo}/playwright-viestinvalitys-ui"
-  npm_ci_if_needed
-  npx playwright install chromium
-  npx playwright install-deps chromium
-  FRONTEND_HOST="${frontend_host}" npx playwright test
+  pnpm_ci_if_needed
+  pnpm exec playwright install chromium
+  pnpm exec playwright install-deps chromium
+  FRONTEND_HOST="${frontend_host}" pnpm exec playwright test
 }
 
 function cleanup {
