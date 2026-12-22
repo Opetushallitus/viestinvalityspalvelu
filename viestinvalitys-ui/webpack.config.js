@@ -2,6 +2,7 @@ const path = require('path');
 const fs = require('fs');
 const webpack = require('webpack');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
+const MinimizerPlugin = require('minimizer-webpack-plugin');
 
 const loadDevCerts = () => {
   try {
@@ -98,6 +99,12 @@ module.exports = (env, argv) => {
       hints: false,
     },
     optimization: {
+      minimizer: [
+        new MinimizerPlugin({
+          minify: MinimizerPlugin.terserMinify,
+          minimizerOptions: { compress: { passes: 2 } },
+        }),
+      ],
       splitChunks: {
         chunks: 'all',
         cacheGroups: {
