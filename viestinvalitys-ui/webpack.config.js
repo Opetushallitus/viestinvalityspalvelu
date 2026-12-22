@@ -98,6 +98,12 @@ module.exports = (env, argv) => {
       hints: false,
     },
     optimization: {
+      minimizer: [
+        new MinimizerPlugin({
+          minify: MinimizerPlugin.terserMinify,
+          minimizerOptions: { compress: { passes: 2 } },
+        }),
+      ],
       splitChunks: {
         chunks: 'all',
         cacheGroups: {
