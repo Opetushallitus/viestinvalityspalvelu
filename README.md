@@ -96,7 +96,7 @@ HUOM! Integraatiotestejä ajettaessa täytyy olla dev-profiili käytössä jotta
 
 1. Asenna aws vault: https://github.com/99designs/aws-vault
 2. Asenna cdk cli (esim. homebrew:lla)
-3. Aja cdk-hakemistossa `npm ci`
+3. Aja cdk-hakemistossa `pnpm ci`
 4. Tee tarvittaessa palveluista tuoreet buildit
 5. Aja juuressa ./deploy.sh hahtuva deploy
 6. Kirjaudu sisään sovellukseen osoitteessa: https://viestinvalitys.hahtuvaopintopolku.fi/lahetys/login

@@ -7,12 +7,14 @@ import fi.vm.sade.viestinvalitys.lahetys.config.Mode;
 import fi.vm.sade.viestinvalitys.lahetys.model.Attachment;
 import fi.vm.sade.viestinvalitys.lahetys.model.Vastaanottaja;
 import fi.vm.sade.viestinvalitys.lahetys.model.Viesti;
+import jakarta.mail.Message.RecipientType;
 import lombok.extern.slf4j.Slf4j;
 import org.simplejavamail.api.email.ContentTransferEncoding;
 import org.simplejavamail.api.email.Email;
 import org.simplejavamail.api.email.EmailPopulatingBuilder;
 import org.simplejavamail.converter.EmailConverter;
 import org.simplejavamail.email.EmailBuilder;
+import org.simplejavamail.recipient.RecipientBuilder;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Component;
@@ -60,11 +62,8 @@ public class EmailSender {
     }
 
     if (mode == Mode.PRODUCTION) {
-      Email email =
-              builder
-                      .from(viesti.lahettaja().nimi(), viesti.lahettaja().sahkoposti())
-                      .to(vastaanottaja.kontakti().nimi(), vastaanottaja.kontakti().sahkoposti())
-                      .buildEmail();
+      builder = builder.from(viesti.lahettaja().nimi(), viesti.lahettaja().sahkoposti());
+      Email email = buildEmailTo(builder, vastaanottaja.kontakti().nimi(), vastaanottaja.kontakti().sahkoposti());
       return sendRaw(email);
     }
     return sendTest(vastaanottaja, builder.from(viesti.lahettaja().nimi(), fromEmailAddress));
@@ -74,14 +73,22 @@ public class EmailSender {
     log.info("Lähetetään viestiä testimoodissa");
     String localPart = vastaanottaja.kontakti().sahkoposti().split("@")[0];
     if (localPart.endsWith("+bounce")) {
-      return sendRaw(builder.to("bounce@simulator.amazonses.com").buildEmail());
+      return sendRaw(buildEmailTo(builder, null, "bounce@simulator.amazonses.com"));
     } else if (localPart.endsWith("+complaint")) {
-      return sendRaw(builder.to("complaint@simulator.amazonses.com").buildEmail());
+      return sendRaw(buildEmailTo(builder, null, "complaint@simulator.amazonses.com"));
     } else if (localPart.endsWith("+success")) {
-      return sendRaw(builder.to("success@simulator.amazonses.com").buildEmail());
+      return sendRaw(buildEmailTo(builder, null, "success@simulator.amazonses.com"));
     }
-    log.info(builder.to(vastaanottaja.kontakti().sahkoposti()).buildEmail().toString());
+    log.info(buildEmailTo(builder, null, vastaanottaja.kontakti().sahkoposti()).toString());
     return vastaanottaja.tunniste().toString();
+  }
+
+  private static Email buildEmailTo(EmailPopulatingBuilder builder, String name, String address) {
+    var recipient = new RecipientBuilder()
+            .withAddressAndFixedNameOrProvided(address, name)
+            .withType(RecipientType.TO)
+            .build();
+    return builder.withRecipients(recipient).buildEmail();
   }
 
   private String sendRaw(Email email) {

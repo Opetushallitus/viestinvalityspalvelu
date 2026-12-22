@@ -11,6 +11,7 @@ import org.asynchttpclient.request.body.multipart.ByteArrayPart
 import org.asynchttpclient.{AsyncHttpClient, Dsl, Request, RequestBuilder, Response}
 import org.slf4j.LoggerFactory
 
+import java.time.Duration
 import java.util
 import java.util.concurrent.{CompletableFuture, CompletionException, ExecutionException, TimeUnit}
 import java.util.{Optional, UUID}
@@ -180,7 +181,7 @@ class ViestinvalitysClientImpl(
     ).build()
 
   private def withRequestTimeout(requestBuilder: RequestBuilder): RequestBuilder =
-    requestBuilder.setRequestTimeout(requestTimeoutMs.toInt)
+    requestBuilder.setRequestTimeout(Duration.ofMillis(requestTimeoutMs))
 
   private def unwrap(t: Throwable): Throwable =
     t match
@@ -363,7 +364,7 @@ private class CasSessionProvider(config: ViestinvalitysClientConfig, httpClient:
       .addOrReplaceCookie(new DefaultCookie("CSRF", callerId))
 
   private def withRequestTimeout(requestBuilder: RequestBuilder): RequestBuilder =
-    requestBuilder.setRequestTimeout(config.requestTimeoutMs.toInt)
+    requestBuilder.setRequestTimeout(Duration.ofMillis(config.requestTimeoutMs))
 
   private def stripTrailingSlash(url: String): String =
     if (url.endsWith("/")) url.dropRight(1) else url

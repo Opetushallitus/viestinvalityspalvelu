@@ -2,6 +2,7 @@
   "name": "viestinvalitys-playwright-viestinvalitys-ui",
   "version": "1.0.0",
   "private": true,
+  "packageManager": "pnpm@12.29.0",
   "devDependencies": {
     "@playwright/test": "1.65.1",
     "prettier": "3.8.5"
