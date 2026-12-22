@@ -2,7 +2,7 @@ const path = require('path');
 const fs = require('fs');
 const webpack = require('webpack');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
-const MinimizerPlugin =  require('minimizer-webpack-plugin');
+const MinimizerPlugin = require('minimizer-webpack-plugin');
 
 const loadDevCerts = () => {
   try {
