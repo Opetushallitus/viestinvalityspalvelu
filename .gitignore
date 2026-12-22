@@ -39,6 +39,7 @@ dependency-reduced-pom.xml
 
 .flattened-pom.xml
 node_modules/
+.pnpm-store/
 cdk.out
 .metals/
 viestinvalitys-raportointi/.open-next/
