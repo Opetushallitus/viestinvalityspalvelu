@@ -16,12 +16,14 @@ RUN source "$NVM_DIR/nvm.sh" --no-use \
   && nvm install
 
 
+COPY viestinvalitys-ui/pnpm-workspace.yaml ./viestinvalitys-ui/pnpm-workspace.yaml
 COPY . .
 
 WORKDIR /app/viestinvalitys-ui
 RUN source "$NVM_DIR/nvm.sh" --no-use \
     && nvm use \
-    && npm ci \
+    && corepack enable pnpm \
+    && pnpm ci \
     && npm run build
 
 WORKDIR /app

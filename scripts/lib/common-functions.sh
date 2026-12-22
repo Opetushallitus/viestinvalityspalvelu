@@ -79,35 +79,36 @@ function init_nodejs {
   source "$repo/scripts/lib/nvm.sh"
   nvm use "${node_version}" || nvm install "${node_version}"
   set -o errexit
+  corepack enable pnpm
 }
 
-function npm_ci_if_needed {
+function pnpm_ci_if_needed {
   require_command shasum
 
   local -r node_modules_dir="node_modules"
 
   if [ ! -f "package.json" ]; then
     fatal "package.json is missing"
-  elif [ ! -f "package-lock.json" ]; then
-    info "package-lock.json is missing"
-    npm install
+  elif [ ! -f "pnpm-lock.yaml" ]; then
+    info "pnpm-lock.yaml is missing"
+    pnpm install
   elif [ ! -f "${node_modules_dir}/package.json.checksum" ]; then
     info "package.json checksum missing"
-    npm ci
-  elif [ ! -f "${node_modules_dir}/package-lock.json.checksum" ]; then
-    info "package-lock.json checksum missing"
-    npm ci
+    pnpm ci
+  elif [ ! -f "${node_modules_dir}/pnpm-lock.yaml.checksum" ]; then
+    info "pnpm-lock.yaml checksum missing"
+    pnpm ci
   elif ! shasum --check "${node_modules_dir}/package.json.checksum"; then
     info "package.json changed"
-    npm install
-  elif ! shasum --check "${node_modules_dir}/package-lock.json.checksum"; then
-    info "package-lock.json changed"
-    npm ci
+    pnpm install
+  elif ! shasum --check "${node_modules_dir}/pnpm-lock.yaml.checksum"; then
+    info "pnpm-lock.yaml changed"
+    pnpm ci
   else
-    info "No changes in package.json or package-lock.json"
+    info "No changes in package.json or pnpm-lock.yaml"
   fi
 
-  shasum package-lock.json > "${node_modules_dir}/package-lock.json.checksum"
+  shasum pnpm-lock.yaml > "${node_modules_dir}/pnpm-lock.yaml.checksum"
   shasum package.json > "${node_modules_dir}/package.json.checksum"
 }
 
