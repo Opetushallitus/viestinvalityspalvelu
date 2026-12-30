@@ -6,6 +6,7 @@ function main {
   local -r env=$(parse_env_from_script_name)
 
   cd "$repo/scripts/ci"
+  init_nodejs
   pnpm ci
   ENVIRONMENT_NAME=${env} pnpm exec ts-node publish-release-notes.ts
 }
