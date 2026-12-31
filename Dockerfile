@@ -1,4 +1,4 @@
-FROM amazoncorretto:21-al2023@sha256:fc1249635192ffe79bd3ed02a7c8c66898c7008c56aa787d1aaca007e7dd3172 AS build
+FROM amazoncorretto:25-al2023@sha256:6b8f2610069582f5557c131bb2bfd43054340ebdba96057fab5fbd07b20e6bcc AS build
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
@@ -29,7 +29,7 @@ RUN source "$NVM_DIR/nvm.sh" --no-use \
 WORKDIR /app
 RUN ./mvnw --batch-mode -f viestinvalitys-service/pom.xml clean package -s ./codebuild-mvn-settings.xml -DskipTests
 
-FROM amazoncorretto:21-al2023@sha256:fc1249635192ffe79bd3ed02a7c8c66898c7008c56aa787d1aaca007e7dd3172
+FROM amazoncorretto:25-al2023@sha256:6b8f2610069582f5557c131bb2bfd43054340ebdba96057fab5fbd07b20e6bcc
 WORKDIR /app
 
 COPY --from=build /app/viestinvalitys-service/target/viestinvalitys-service-1.0.0.jar application.jar
